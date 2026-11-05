@@ -4,7 +4,7 @@
 
 A personal React component knowledge base: a documentation application, plus the tooling that keeps its documentation honest about the code it describes.
 
-> **Source is private.** This repository is a portfolio overview. The screenshots show usage examples as they appear in the docs; the component implementations, helpers and application source are not included, and Radiant is not an installable package.
+> **Source is private.** This repository is a portfolio overview. The screenshots show usage examples as they appear in the docs; the component implementations, helpers and application source are not included, and Radiant is not an installable package yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-dark.png">
