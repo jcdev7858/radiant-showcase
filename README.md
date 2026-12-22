@@ -1,69 +1,48 @@
-<img src="assets/brand/radiant-hypercube.png" alt="Radiant Hypercube mark" width="72" height="72">
+[![Radiant UI · A React design system for custom websites by Jeremy Cox](assets/brand/cover.png)](https://radiant-ui.com/)
 
-# Radiant UI
+**[Explore 21 components](https://radiant-ui.com/#components) · [Read the engineering notes](engineering.md) · [See how I test Radiant](testing.md) · [View releases](https://radiant-ui.com/overview/changelog/)**
 
-A personal React component knowledge base: a documentation application, plus the tooling that keeps its documentation honest about the code it describes.
+I’m [Jeremy Cox](https://www.linkedin.com/in/jeremycoxdev/). I built Radiant to keep the parts of a website that should behave consistently across projects while giving each site room to look different. The documentation site is itself built with Radiant.
 
-> **Source is private.** This repository is a portfolio overview. The screenshots show usage examples as they appear in the docs; the component implementations, helpers and application source are not included, and Radiant is not an installable package yet.
+I designed the component APIs, styling system, layouts, documentation and release workflow. I use Base UI for interactive primitives and the shadcn CLI to deliver selected source files to authorized projects.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/home-dark.png">
-  <img src="assets/screenshots/home-light.png" alt="Radiant home page with the collection sidebar, hero and catalog stats">
-</picture>
+## One card, three visual identities
 
-## Purpose
-
-I document the UI patterns I build so I can reuse them across projects without rediscovering how each one behaves. Radiant records what a component does now, what is still planned, and what has actually been verified. It keeps those three things separate.
-
-## The collection
-
-Seven components and layouts, six foundation guides and two integration studies, with 22 live examples.
-
-- **Components:** PanelAccordion and its panel parts, SectionHead, MediaCard, Gallery, Button and Pill.
-- **Layouts:** SplitSection.
-- **Foundations:** colors and gradients, typography, spacing and layout, surfaces and effects, breakpoints.
-- **Integrations:** Base UI dialog and Motion reveal.
+The three cards below use the same composition. The first uses the neutral defaults, the second follows the Radiant theme, and the third has a custom palette, typography and shape. [Switch the documentation theme](https://radiant-ui.com/handbook/theming-with-tokens/) and watch which card changes.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/catalog-dark.png">
-  <img src="assets/screenshots/catalog-light.png" alt="Catalog grid of components and layouts, each with a sketch, description, status and example count">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/theme-dark.png">
+  <img src="assets/screenshots/theme-light.png" alt="The same card with neutral, Radiant and custom green styling, including different type and button shapes.">
 </picture>
 
-## Examples with their code
+## When a sidebar becomes a row
 
-Each example runs in its own frame beside the code that renders it, tagged with what it teaches.
+[Open the responsive tabs](https://radiant-ui.com/components/tabs/#sidebar-spans). Focus the first tab in the print example. On a wide screen, press ↓. Narrow the window below 768 pixels and try → instead. Press Enter to select the focused tab.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/panel-accordion-feature-dark.png">
-  <img src="assets/screenshots/panel-accordion-feature-light.png" alt="PanelAccordion example: a feature panel numbered 01 titled Clarity with tags and an outcome, two closed panels beside it, and the 22-line usage example below">
-</picture>
+| Wide viewport | Narrow viewport |
+| --- | --- |
+| ![Vertical tabs beside a print instruction](assets/screenshots/wide-light.png) | ![Horizontal tabs above the same instruction](assets/screenshots/narrow-dark.png) |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/split-section-contained-dark.png">
-  <img src="assets/screenshots/split-section-contained-light.png" alt="SplitSection example: an abstract image beside the heading Give an idea room, with the usage example and its CSS file tab below">
-</picture>
+Changing the CSS alone would leave keyboard users navigating in the wrong direction. [See the checks on either side of the breakpoint](testing.md#responsive-tabs).
 
-## What it does
+## Three more things to try
 
-- **Source-backed documentation.** Every runnable example renders the exact source snapshot it documents. A snapshot pipeline copies an explicit allowlist of files, records a SHA-256 manifest with the revision it came from, and stages and rolls back changes rather than editing the original project.
-- **Drift detection.** Each documented entry stores a digest of the source it was reviewed against. When the source or its preview context changes, validation fails or the page shows *Needs recheck* until someone reviews it again.
-- **Maturity is visible.** Components are marked *Building* or *Stable*. Browser evidence is recorded separately from source review, per engine, so a passing review is never presented as full browser acceptance.
-- **A documentation shell built for reading.** Light, dark and system themes, mobile navigation, local full-text search, and examples isolated in their own frames.
-- **Verification as part of the work.** Unit tests, headless browser runs in Chromium and WebKit, TypeScript and lint checks, catalog validation, and static-export verification.
+| Try it | What to look for |
+| --- | --- |
+| [Start a video with Space](https://radiant-ui.com/components/video-facade/) | The player takes the poster’s place. Keyboard focus has somewhere to go when the play button disappears. |
+| [Resize a grid of three cards](https://radiant-ui.com/layout/grid/#allowed-columns) | The cards can go straight from one column to three, avoiding a lone card on the second row. |
+| [Review a component update](https://radiant-ui.com/overview/changelog/) | Each component has a version. A project can compare its local changes before adopting an update. |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/phone-status-dark.png">
-  <img src="assets/screenshots/phone-status-light.png" alt="A Radiant guide page at phone width" width="260">
-</picture>
+## Inside the system
 
-## Stack
+| Layer | What I built |
+| --- | --- |
+| React and TypeScript | Component contracts, layout primitives and composition patterns on top of Base UI |
+| CSS Modules and design tokens | Scoped styles, neutral defaults, optional light and dark themes, and section-level overrides |
+| Next.js and Shiki | Interactive documentation with live previews and copyable usage examples |
+| Private registry | Authenticated delivery through Cloudflare Workers, component dependencies and independent version checks |
+| Playwright and axe-core | Browser interactions, visual comparisons, automated accessibility checks and documentation tests |
 
-React 19, Next.js 16, TypeScript, Fumadocs and MDX, Base UI, Motion, Shiki, Zod, Playwright, ESLint and Node.js scripts.
+**[Browse every component](catalog.md) · [Follow a component from development to installation](engineering.md) · [Connect on LinkedIn](https://www.linkedin.com/in/jeremycoxdev/)**
 
-## Status
-
-Active personal project, in development. The components come from real production work and are documented here before any packaging.
-
-## Rights
-
-Copyright (c) 2026 Jeremy Cox. All Rights Reserved. This repository is for portfolio and review purposes only; see [LICENSE](LICENSE). No permission is granted to reuse its original materials.
+The demos and documentation are public. Radiant’s implementation and registry downloads are private. This portfolio contains only writing and images. [Usage terms](LICENSE)
