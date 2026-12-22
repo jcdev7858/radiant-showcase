@@ -1,6 +1,6 @@
 [← Radiant UI](README.md) · [Engineering notes](engineering.md) · [Testing](testing.md)
 
-# Explore all 21 components
+# Component catalog
 
 Each link opens a public example with usage guidance. You can try every demo without installing anything.
 

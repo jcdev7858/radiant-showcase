@@ -1,6 +1,6 @@
 [![Radiant UI · A React design system for custom websites by Jeremy Cox](assets/brand/cover.png)](https://radiant-ui.com/)
 
-**[Explore 21 components](https://radiant-ui.com/#components) · [Read the engineering notes](engineering.md) · [See how I test Radiant](testing.md) · [View releases](https://radiant-ui.com/overview/changelog/)**
+**[Explore the components](https://radiant-ui.com/#components) · [Read the engineering notes](engineering.md) · [Explore the browser tests](testing.md) · [View releases](https://radiant-ui.com/overview/changelog/)**
 
 I’m [Jeremy Cox](https://www.linkedin.com/in/jeremycoxdev/). I built Radiant to keep the parts of a website that should behave consistently across projects while giving each site room to look different. The documentation site is itself built with Radiant.
 
